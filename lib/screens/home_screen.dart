@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../native/launcher_bridge.dart';
 import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -106,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         trailing:TextButton(onPressed:()=>Navigator.pop(c),child:const Text('Close'))))),
       child:Column(children:[
         Container(width:58,height:58,decoration:BoxDecoration(color:Colors.white.withValues(alpha: .92),borderRadius:BorderRadius.circular(17),
-          boxShadow:[BoxShadow(color:Colors.black.withOpacity(.12),blurRadius:8,offset:const Offset(0,3))]),
+          boxShadow:[BoxShadow(color:Colors.black.withValues(alpha: .12),blurRadius:8,offset:const Offset(0,3))]),
           child:Center(child:Text(name.isEmpty?'?':name.characters.first.toUpperCase(),style:const TextStyle(fontSize:25,fontWeight:FontWeight.w700,color:Color(0xff4774bd))))),
         const SizedBox(height:5),Text(name,maxLines:1,overflow:TextOverflow.ellipsis,
           style:const TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w600,shadows:[Shadow(color:Colors.black54,blurRadius:3)]))
@@ -115,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   Widget _dock() {
     final picks=apps.take(4).toList();
     return Container(margin:const EdgeInsets.symmetric(horizontal:18),padding:const EdgeInsets.symmetric(vertical:12,horizontal:9),
-      decoration:BoxDecoration(color:Colors.white.withOpacity(.28),borderRadius:BorderRadius.circular(28),border:Border.all(color:Colors.white.withOpacity(.25))),
+      decoration:BoxDecoration(color:Colors.white.withValues(alpha: .28),borderRadius:BorderRadius.circular(28),border:Border.all(color:Colors.white.withValues(alpha: .25))),
       child:Row(mainAxisAlignment:MainAxisAlignment.spaceEvenly,children:List.generate(4,(i)=> picks.length>i
         ? GestureDetector(onTap:()=>LauncherBridge.launchApp(picks[i]['packageName'].toString()),child:_dockIcon(picks[i]))
         : GestureDetector(onTap:()=>setState(()=>drawer=true),child:_dockIcon({'name':'Apps'})))));
@@ -124,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     child:Center(child:Text((a['name']??'A').toString().characters.first.toUpperCase(),style:const TextStyle(fontSize:23,fontWeight:FontWeight.bold,color:Color(0xff3978e8)))));
   Widget _appDrawer() {
     return Container(margin:const EdgeInsets.all(16),padding:const EdgeInsets.all(14),
-      decoration:BoxDecoration(color:Theme.of(context).colorScheme.surface.withOpacity(.94),borderRadius:BorderRadius.circular(28)),
+      decoration:BoxDecoration(color:Theme.of(context).colorScheme.surface.withValues(alpha: .94),borderRadius:BorderRadius.circular(28)),
       child:Column(children:[
         Row(children:[const Expanded(child:Text('App Library',style:TextStyle(fontSize:24,fontWeight:FontWeight.bold))),
           IconButton(onPressed:()=>setState(()=>drawer=false),icon:const Icon(Icons.close))]),
@@ -145,7 +146,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       child: GestureDetector(
         onTap: () => setState(() => control = false),
         child: Container(
-          color: Colors.black.withOpacity(.35),
+          color: Colors.black.withValues(alpha: .35),
           alignment: Alignment.topRight,
           padding: const EdgeInsets.fromLTRB(22, 70, 18, 0),
           child: GestureDetector(
@@ -154,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               width: MediaQuery.sizeOf(context).width * .82,
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: const Color(0xffe9edf4).withOpacity(.97),
+                color: const Color(0xffe9edf4).withValues(alpha: .97),
                 borderRadius: BorderRadius.circular(30),
               ),
               child: Column(
