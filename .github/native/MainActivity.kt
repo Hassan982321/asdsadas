@@ -35,7 +35,7 @@ class MainActivity: FlutterActivity() {
                     "openNotificationAccess" -> { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)); result.success(null) }
                     "openUsageAccess" -> { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)); result.success(null) }
                     "openWifiSettings" -> { startActivity(Intent(Settings.Panel.ACTION_WIFI)); result.success(null) }
-                    "openBluetoothSettings" -> { startActivity(Intent(Settings.Panel.ACTION_BLUETOOTH)); result.success(null) }
+                    "openBluetoothSettings" -> { startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)); result.success(null) }
                     "openSystemSettings" -> { startActivity(Intent(Settings.ACTION_SETTINGS)); result.success(null) }
                     "openRotationSettings" -> { startActivity(Intent(Settings.ACTION_DISPLAY_SETTINGS)); result.success(null) }
                     "openAppDetails" -> { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))); result.success(null) }
