@@ -19,7 +19,8 @@ class LauncherAppState extends State<LauncherApp> {
   late bool dark = widget.prefs.getBool('dark') ?? false;
   @override Widget build(BuildContext context) {
     final index=widget.prefs.getInt('themeIndex')??0;
-    final safeIndex=index.clamp(0,launcherThemes.length-1);\n    final seed=launcherThemes[safeIndex].color;
+    final safeIndex=index.clamp(0,launcherThemes.length-1);
+    final seed=launcherThemes[safeIndex].color;
     return MaterialApp(
       title:'iOS Launcher Pro',
       debugShowCheckedModeBanner:false,
