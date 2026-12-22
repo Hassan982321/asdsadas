@@ -8,6 +8,7 @@ class LauncherBridge {
   }
   static Future<bool> launchApp(String packageName) async =>
       await _channel.invokeMethod<bool>('launchApp', {'packageName': packageName}) ?? false;
+  static Future<void> requestDefaultHome() => _channel.invokeMethod('requestDefaultHome');
   static Future<void> openHomeSettings() => _channel.invokeMethod('openHomeSettings');
   static Future<void> openNotificationAccess() => _channel.invokeMethod('openNotificationAccess');
   static Future<void> openUsageAccess() => _channel.invokeMethod('openUsageAccess');
