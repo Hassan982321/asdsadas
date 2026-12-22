@@ -1,4 +1,5 @@
-import 'dart:async';\nimport 'dart:typed_data';
+import 'dart:async';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../native/launcher_bridge.dart';
@@ -76,7 +77,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               child: FilledButton.icon(
                 onPressed: () async {
                   try {
-                    await LauncherBridge.requestDefaultHome();\n                    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose iOS Launcher Pro in the Home app settings, then tap Always.')));
+                    await LauncherBridge.requestDefaultHome();
+                    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose iOS Launcher Pro in the Home app settings, then tap Always.')));
                   } catch (e) {
                     if (mounted) ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('Could not open Home app selection: $e')),
