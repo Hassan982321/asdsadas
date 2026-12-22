@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/home_screen.dart';
+import 'screens/settings_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,24 +12,22 @@ Future<void> main() async {
 class LauncherApp extends StatefulWidget {
   const LauncherApp({super.key, required this.prefs});
   final SharedPreferences prefs;
-  @override
-  State<LauncherApp> createState() => LauncherAppState();
+  @override State<LauncherApp> createState() => LauncherAppState();
 }
 
 class LauncherAppState extends State<LauncherApp> {
   late bool dark = widget.prefs.getBool('dark') ?? false;
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'iOS Launcher Pro',
-    debugShowCheckedModeBanner: false,
-    themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-    theme: ThemeData(useMaterial3: true, brightness: Brightness.light,
-      fontFamily: 'Roboto', colorSchemeSeed: const Color(0xff3978e8),
-      scaffoldBackgroundColor: const Color(0xffedf1f8)),
-    darkTheme: ThemeData(useMaterial3: true, brightness: Brightness.dark,
-      colorSchemeSeed: const Color(0xff75a5ff)),
-    home: HomeScreen(prefs: widget.prefs, onThemeChanged: (v) {
-      setState(() => dark = v);
-    }),
-  );
+  @override Widget build(BuildContext context) {
+    final index=widget.prefs.getInt('themeIndex')??0;
+    final seed=launcherThemes[index.clamp(0,launcherThemes.length-1)].color;
+    return MaterialApp(
+      title:'iOS Launcher Pro',
+      debugShowCheckedModeBanner:false,
+      themeMode:dark?ThemeMode.dark:ThemeMode.light,
+      theme:ThemeData(useMaterial3:true,brightness:Brightness.light,fontFamily:'Roboto',
+        colorSchemeSeed:seed,scaffoldBackgroundColor:const Color(0xffedf1f8)),
+      darkTheme:ThemeData(useMaterial3:true,brightness:Brightness.dark,colorSchemeSeed:seed),
+      home:HomeScreen(prefs:widget.prefs,onThemeChanged:(v)=>setState(()=>dark=v)),
+    );
+  }
 }
