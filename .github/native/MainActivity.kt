@@ -1,7 +1,9 @@
 package com.ioslauncher.ios_launcher_pro
 
+import android.app.role.RoleManager
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.content.pm.PackageManager
@@ -32,6 +34,20 @@ class MainActivity: FlutterActivity() {
                         else result.success(false)
                     }
                     "openHomeSettings" -> { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)); result.success(null) }
+                    "requestDefaultHome" -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                            val roleManager = getSystemService(RoleManager::class.java)
+                            if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_HOME) &&
+                                !roleManager.isRoleHeld(RoleManager.ROLE_HOME)) {
+                                startActivity(roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME))
+                            } else {
+                                startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+                            }
+                        } else {
+                            startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+                        }
+                        result.success(null)
+                    }
                     "openNotificationAccess" -> { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)); result.success(null) }
                     "openUsageAccess" -> { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)); result.success(null) }
                     "openWifiSettings" -> { startActivity(Intent(Settings.Panel.ACTION_WIFI)); result.success(null) }
