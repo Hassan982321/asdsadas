@@ -14,7 +14,6 @@ jobs:
         with:
           channel: stable
           cache: true
-      # Start from a clean Android folder so stale MainActivity.kt files cannot remain.
       - name: Generate clean Android platform scaffolding
         run: |
           rm -rf android
@@ -28,17 +27,11 @@ jobs:
           cp .github/native/ic_launcher.xml android/app/src/main/res/drawable/ic_launcher.xml
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
-      - name: Build smaller device-specific APKs
-        run: flutter build apk --release --split-per-abi
-      - name: Give APKs clear names
-        run: |
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk build/app/outputs/flutter-apk/iOS-Launcher-Pro.apk
-          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk build/app/outputs/flutter-apk/iOS-Launcher-Pro-32bit.apk
-          cp build/app/outputs/flutter-apk/app-x86_64-release.apk build/app/outputs/flutter-apk/iOS-Launcher-Pro-x86_64.apk
+      - name: Build one universal APK for common Android phones
+        run: flutter build apk --release
+      - name: Rename universal APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/iOS-Launcher-Pro-Universal.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: ios-launcher-pro-apks
-          path: |
-            build/app/outputs/flutter-apk/iOS-Launcher-Pro.apk
-            build/app/outputs/flutter-apk/iOS-Launcher-Pro-32bit.apk
-            build/app/outputs/flutter-apk/iOS-Launcher-Pro-x86_64.apk
+          name: ios-launcher-pro-universal-apk
+          path: build/app/outputs/flutter-apk/iOS-Launcher-Pro-Universal.apk
