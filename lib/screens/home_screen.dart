@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'dart:async';\nimport 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../native/launcher_bridge.dart';
@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               child: FilledButton.icon(
                 onPressed: () async {
                   try {
-                    await LauncherBridge.requestDefaultHome();
+                    await LauncherBridge.requestDefaultHome();\n                    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose iOS Launcher Pro in the Home app settings, then tap Always.')));
                   } catch (e) {
                     if (mounted) ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('Could not open Home app selection: $e')),
@@ -129,7 +129,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       child:Column(children:[
         Container(width:58,height:58,decoration:BoxDecoration(color:Colors.white.withValues(alpha: .92),borderRadius:BorderRadius.circular(17),
           boxShadow:[BoxShadow(color:Colors.black.withValues(alpha: .12),blurRadius:8,offset:const Offset(0,3))]),
-          child:Center(child:Text(name.isEmpty?'?':name.characters.first.toUpperCase(),style:const TextStyle(fontSize:25,fontWeight:FontWeight.w700,color:Color(0xff4774bd))))),
+          child: app['icon'] is Uint8List
+            ? ClipRRect(borderRadius:BorderRadius.circular(17),child:Image.memory(app['icon'] as Uint8List,fit:BoxFit.cover))
+            : Center(child:Text(name.isEmpty?'?':name.characters.first.toUpperCase(),style:const TextStyle(fontSize:25,fontWeight:FontWeight.w700,color:Color(0xff4774bd))))),
         const SizedBox(height:5),Text(name,maxLines:1,overflow:TextOverflow.ellipsis,
           style:const TextStyle(color:Colors.white,fontSize:11,fontWeight:FontWeight.w600,shadows:[Shadow(color:Colors.black54,blurRadius:3)]))
       ]));
@@ -143,7 +145,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         : GestureDetector(onTap:()=>setState(()=>drawer=true),child:_dockIcon({'name':'Apps'})))));
   }
   Widget _dockIcon(Map<String,dynamic> a)=>Container(width:52,height:52,decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(15)),
-    child:Center(child:Text((a['name']??'A').toString().characters.first.toUpperCase(),style:const TextStyle(fontSize:23,fontWeight:FontWeight.bold,color:Color(0xff3978e8)))));
+    child: a['icon'] is Uint8List
+      ? ClipRRect(borderRadius:BorderRadius.circular(15),child:Image.memory(a['icon'] as Uint8List,fit:BoxFit.cover))
+      : Center(child:Text((a['name']??'A').toString().characters.first.toUpperCase(),style:const TextStyle(fontSize:23,fontWeight:FontWeight.bold,color:Color(0xff3978e8)))));
   Widget _appDrawer() {
     return Container(margin:const EdgeInsets.all(16),padding:const EdgeInsets.all(14),
       decoration:BoxDecoration(color:Theme.of(context).colorScheme.surface.withValues(alpha: .94),borderRadius:BorderRadius.circular(28)),
@@ -156,7 +160,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         const SizedBox(height:10),
         Expanded(child:ListView(children:(apps.where((a)=>(a['name']??'').toString().toLowerCase().contains(_query.toLowerCase())).toList()
           ..sort((a,b)=>(a['name']??'').toString().compareTo((b['name']??'').toString())))
-          .map((a)=>ListTile(leading:CircleAvatar(child:Text((a['name']??'A').toString().characters.first)),title:Text(a['name']??'App'),
+          .map((a)=>ListTile(leading: a['icon'] is Uint8List ? Image.memory(a['icon'] as Uint8List,width:40,height:40) : CircleAvatar(child:Text((a['name']??'A').toString().characters.first)),title:Text(a['name']??'App'),
             onTap:()=>LauncherBridge.launchApp(a['packageName'].toString()))).toList())),
       ]));
   }
