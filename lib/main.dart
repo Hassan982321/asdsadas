@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'native/launcher_bridge.dart';
 import 'screens/home_screen.dart';
 
 Future<void> main() async {
