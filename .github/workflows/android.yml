@@ -24,6 +24,8 @@ jobs:
           mkdir -p android/app/src/main/kotlin/com/ioslauncher/ios_launcher_pro
           cp .github/native/MainActivity.kt android/app/src/main/kotlin/com/ioslauncher/ios_launcher_pro/MainActivity.kt
           cp .github/native/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/res/drawable
+          cp .github/native/ic_launcher.xml android/app/src/main/res/drawable/ic_launcher.xml
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter build apk --release
