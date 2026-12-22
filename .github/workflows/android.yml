@@ -29,7 +29,9 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter build apk --release
+      - name: Rename APK for easy identification
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/iOS-Launcher-Pro.apk
       - uses: actions/upload-artifact@v4
         with:
           name: ios-launcher-pro-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/iOS-Launcher-Pro.apk
