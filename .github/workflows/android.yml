@@ -22,6 +22,7 @@ jobs:
         run: |
           mkdir -p android/app/src/main/kotlin/com/ioslauncher/ios_launcher_pro
           cp .github/native/MainActivity.kt android/app/src/main/kotlin/com/ioslauncher/ios_launcher_pro/MainActivity.kt
+          cp .github/native/LauncherNotificationListener.kt android/app/src/main/kotlin/com/ioslauncher/ios_launcher_pro/LauncherNotificationListener.kt
           cp .github/native/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           mkdir -p android/app/src/main/res/drawable
           cp .github/native/ic_launcher.xml android/app/src/main/res/drawable/ic_launcher.xml
