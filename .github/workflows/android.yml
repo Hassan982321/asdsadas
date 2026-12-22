@@ -1,0 +1,31 @@
+name: Build Android APK
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      # Generate the standard Android Gradle wrapper/platform files on the runner.
+      - name: Generate Android platform scaffolding
+        run: flutter create --platforms=android --org com.ioslauncher .
+      - name: Restore launcher Android integration
+        run: |
+          mkdir -p android/app/src/main/kotlin/com/ioslauncher/ios_launcher_pro
+          cp .github/native/MainActivity.kt android/app/src/main/kotlin/com/ioslauncher/ios_launcher_pro/MainActivity.kt
+          cp .github/native/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-launcher-pro-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
