@@ -14,9 +14,11 @@ jobs:
         with:
           channel: stable
           cache: true
-      # Generate the standard Android Gradle wrapper/platform files on the runner.
-      - name: Generate Android platform scaffolding
-        run: flutter create --platforms=android --org com.ioslauncher .
+      # Start from a clean Android folder so stale MainActivity.kt files cannot remain.
+      - name: Generate clean Android platform scaffolding
+        run: |
+          rm -rf android
+          flutter create --platforms=android --org com.ioslauncher .
       - name: Restore launcher Android integration
         run: |
           mkdir -p android/app/src/main/kotlin/com/ioslauncher/ios_launcher_pro
