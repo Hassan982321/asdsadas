@@ -71,6 +71,27 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             ),
             Expanded(child: drawer ? _appDrawer() : PageView(controller:pages,onPageChanged:(v)=>setState(()=>page=v),
               children:[_homePage(0),_homePage(1)])),
+            if(!drawer) Padding(
+              padding: const EdgeInsets.only(top: 5),
+              child: FilledButton.icon(
+                onPressed: () async {
+                  try {
+                    await LauncherBridge.requestDefaultHome();
+                  } catch (e) {
+                    if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Could not open Home app selection: $e')),
+                    );
+                  }
+                },
+                icon: const Icon(Icons.check_circle_outline, size: 18),
+                label: const Text('Apply iOS Home Screen'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xff2457d6),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                ),
+              ),
+            ),
             if(!drawer) _dock(),
             Padding(padding:const EdgeInsets.only(bottom:10,top:6),child:Row(mainAxisAlignment:MainAxisAlignment.center,children:[
               Icon(Icons.circle,size:7,color:page==0?Colors.white:Colors.white54),
